@@ -185,3 +185,9 @@ public final class io/github/maniramezan/kommon/testing/RecordingLogger$Level : 
 	public static fun values ()[Lio/github/maniramezan/kommon/testing/RecordingLogger$Level;
 }
 
+public final class io/github/maniramezan/kommon/testing/RecordingTrackingSink : io/github/maniramezan/kommon/tracking/TrackingSink {
+	public fun <init> ()V
+	public final fun getEvents ()Ljava/util/List;
+	public fun track (Lio/github/maniramezan/kommon/tracking/TrackingEvent;)V
+}
+

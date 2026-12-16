@@ -19,6 +19,7 @@ matching one first:
 - `kommon-extract-component` — porting code out of a product app (ExampleApp) into `kommon`.
 - `kommon-sync-engine` — any change to `:sync` (invariant checklist + test pattern).
 - `kommon-verify` — how to verify a change, including when Google Maven is unreachable.
+- `kommon-tracking` — consuming generic tracking scopes and Compose exposure.
 
 Also load the best matching installed skill before non-trivial planning, implementation, or review
 work:
@@ -55,6 +56,10 @@ access is available, then pin the verified version in `gradle/libs.versions.toml
   `:foundation`.
 - `:analytics-debug` — `AnalyticsDebugStore`, `AnalyticsCaptureClient` decorator. Depends on
   `:analytics-core`.
+- `:tracking` — generic typed location snapshots, validated scope builders, tracking sink, exposure
+  policy and thread-safe appearance ledger. Depends on `:foundation`.
+- `:tracking-compose` — opt-in, non-rendering Compose scope, tap and lifecycle/visibility exposure
+  bindings. Depends on `:tracking`; it does not render UI.
 - `:crashreporting` — `CrashlyticsClient` port, `NoOpCrashlyticsClient`, `RecordingCrashlyticsClient`
   (a test double shipped in `main`, not `test`, so consumer apps can use it directly). No deps.
 - `:telemetry` — `OpenTelemetryClient` port, `SpanKind`/`SpanStatus` constants, the `trace {}`
@@ -82,9 +87,9 @@ access is available, then pin the verified version in `gradle/libs.versions.toml
   that default when changing the module.
 - `:testing` — fakes for consumer unit tests (`FakeSyncCursorStore`, `RecordingAnalyticsClient`,
   `FakeRemoteConfigClient`, `RecordingLogger`, `FakeAuthRepository`, `FakeAuthTokenProvider`,
-  `InMemoryAuthSessionStore`, `FakeSpeechRecognizer`, `FakeSpeechSynthesizer`). Depends on `:foundation`, `:sync`, `:authsession`,
-  `:analytics-core`, `:remoteconfig`, `:speech` as `api` so consumers get them transitively on their test
-  classpath. When you add a port to a module, add a matching fake here.
+  `InMemoryAuthSessionStore`, `FakeSpeechRecognizer`, `FakeSpeechSynthesizer`, `RecordingTrackingSink`).
+  Depends on `:foundation`, `:sync`, `:authsession`, `:analytics-core`, `:remoteconfig`, `:speech`
+  and `:tracking` as `api` on the test classpath. When you add a port, add a matching fake here.
 - `:design-system` — Kotlin Multiplatform (Android, JVM, iOS, Wasm) platform-neutral design tokens
   (`ColorToken`, spacing/shape/typography/motion tokens, `ThemeTokens`, `KommonDesignTokens`) and
   WCAG helpers (`relativeLuminance`, `contrastRatio`). `ColorSchemeTokens` has nine required roles
@@ -116,9 +121,9 @@ access is available, then pin the verified version in `gradle/libs.versions.toml
   so consumers can opt in without forcing Timber on everyone else.
 - **No networking; rendered UI is opt-in**: HTTP transport belongs in `kenwork`.
   Platform-neutral design tokens stay in `:design-system`; general-purpose rendered components
-  live in `KMPComponents`. Only `:debug-ui` may use Compose, to render kommon's debug stores.
-  It uses published Compose Material 3 artifacts and has no dependency on KMPComponents.
-  No other module depends on `:debug-ui`, so consumers opt into its UI dependencies explicitly.
+  live in `KMPComponents`. Compose is restricted to `:debug-ui` for rendered debug stores and
+  `:tracking-compose` for non-rendering scope and visibility bindings. Both are opt-in and use
+  published Compose artifacts; neither depends on KMPComponents.
 - The library is pre-1.0 (see the latest GitHub Release for the current version); breaking API
   changes are still acceptable but must be called out explicitly with a `!` commit type or a
   `BREAKING CHANGE:` footer (the release workflow bumps minor for either while pre-1.0), since

@@ -12,6 +12,7 @@ dependencies {
     api(project(":sync"))
     api(project(":authsession"))
     api(project(":analytics-core"))
+    api(project(":tracking"))
     api(project(":remoteconfig"))
     api(project(":speech"))
     api(libs.kotlinx.coroutines.test)
