@@ -1,0 +1,144 @@
+public final class io/github/maniramezan/kommon/tracking/ExposureLedger {
+	public fun <init> ()V
+	public final fun markExposed (Lio/github/maniramezan/kommon/tracking/TrackedElement;Ljava/lang/Object;)Z
+	public final fun reset ()V
+}
+
+public final class io/github/maniramezan/kommon/tracking/ExposurePolicy {
+	public static final field Companion Lio/github/maniramezan/kommon/tracking/ExposurePolicy$Companion;
+	public fun <init> ()V
+	public fun <init> (FJ)V
+	public synthetic fun <init> (FJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()J
+	public final fun copy (FJ)Lio/github/maniramezan/kommon/tracking/ExposurePolicy;
+	public static synthetic fun copy$default (Lio/github/maniramezan/kommon/tracking/ExposurePolicy;FJILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/ExposurePolicy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMinDurationMs ()J
+	public final fun getMinVisibleFraction ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/maniramezan/kommon/tracking/ExposurePolicy$Companion {
+	public final fun getDefault ()Lio/github/maniramezan/kommon/tracking/ExposurePolicy;
+}
+
+public final class io/github/maniramezan/kommon/tracking/TrackedElement {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/util/Map;)Lio/github/maniramezan/kommon/tracking/TrackedElement;
+	public static synthetic fun copy$default (Lio/github/maniramezan/kommon/tracking/TrackedElement;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/util/Map;ILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/TrackedElement;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getComponent ()Ljava/lang/String;
+	public final fun getContainerPosition ()Ljava/lang/Integer;
+	public final fun getContainers ()Ljava/util/List;
+	public final fun getPosition ()Ljava/lang/Integer;
+	public final fun getScreen ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isValid ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/maniramezan/kommon/tracking/TrackingEvent {
+	public abstract fun getElement ()Lio/github/maniramezan/kommon/tracking/TrackedElement;
+}
+
+public final class io/github/maniramezan/kommon/tracking/TrackingEvent$Tapped : io/github/maniramezan/kommon/tracking/TrackingEvent {
+	public fun <init> (Lio/github/maniramezan/kommon/tracking/TrackedElement;)V
+	public final fun component1 ()Lio/github/maniramezan/kommon/tracking/TrackedElement;
+	public final fun copy (Lio/github/maniramezan/kommon/tracking/TrackedElement;)Lio/github/maniramezan/kommon/tracking/TrackingEvent$Tapped;
+	public static synthetic fun copy$default (Lio/github/maniramezan/kommon/tracking/TrackingEvent$Tapped;Lio/github/maniramezan/kommon/tracking/TrackedElement;ILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/TrackingEvent$Tapped;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getElement ()Lio/github/maniramezan/kommon/tracking/TrackedElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/maniramezan/kommon/tracking/TrackingEvent$Viewed : io/github/maniramezan/kommon/tracking/TrackingEvent {
+	public fun <init> (Lio/github/maniramezan/kommon/tracking/TrackedElement;)V
+	public final fun component1 ()Lio/github/maniramezan/kommon/tracking/TrackedElement;
+	public final fun copy (Lio/github/maniramezan/kommon/tracking/TrackedElement;)Lio/github/maniramezan/kommon/tracking/TrackingEvent$Viewed;
+	public static synthetic fun copy$default (Lio/github/maniramezan/kommon/tracking/TrackingEvent$Viewed;Lio/github/maniramezan/kommon/tracking/TrackedElement;ILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/TrackingEvent$Viewed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getElement ()Lio/github/maniramezan/kommon/tracking/TrackedElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/maniramezan/kommon/tracking/TrackingID {
+	public abstract fun getValue ()Ljava/lang/String;
+}
+
+public final class io/github/maniramezan/kommon/tracking/TrackingIDRules {
+	public static final field INSTANCE Lio/github/maniramezan/kommon/tracking/TrackingIDRules;
+	public final fun isValid (Ljava/lang/String;)Z
+}
+
+public final class io/github/maniramezan/kommon/tracking/TrackingScope {
+	public fun <init> (Lio/github/maniramezan/kommon/tracking/TrackingID;Lio/github/maniramezan/kommon/foundation/KommonLogger;)V
+	public synthetic fun <init> (Lio/github/maniramezan/kommon/tracking/TrackingID;Lio/github/maniramezan/kommon/foundation/KommonLogger;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component (Lio/github/maniramezan/kommon/tracking/TrackingID;Ljava/lang/Integer;Ljava/util/Map;)Lio/github/maniramezan/kommon/tracking/TrackedElement;
+	public static synthetic fun component$default (Lio/github/maniramezan/kommon/tracking/TrackingScope;Lio/github/maniramezan/kommon/tracking/TrackingID;Ljava/lang/Integer;Ljava/util/Map;ILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/TrackedElement;
+	public final fun container (Lio/github/maniramezan/kommon/tracking/TrackingID;Ljava/lang/Integer;Ljava/util/Map;)Lio/github/maniramezan/kommon/tracking/TrackingScope;
+	public static synthetic fun container$default (Lio/github/maniramezan/kommon/tracking/TrackingScope;Lio/github/maniramezan/kommon/tracking/TrackingID;Ljava/lang/Integer;Ljava/util/Map;ILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/TrackingScope;
+	public final fun getContainerElement ()Lio/github/maniramezan/kommon/tracking/TrackedElement;
+}
+
+public abstract interface class io/github/maniramezan/kommon/tracking/TrackingSink {
+	public abstract fun track (Lio/github/maniramezan/kommon/tracking/TrackingEvent;)V
+}
+
+public abstract interface class io/github/maniramezan/kommon/tracking/TrackingValue {
+}
+
+public final class io/github/maniramezan/kommon/tracking/TrackingValue$BoolValue : io/github/maniramezan/kommon/tracking/TrackingValue {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lio/github/maniramezan/kommon/tracking/TrackingValue$BoolValue;
+	public static synthetic fun copy$default (Lio/github/maniramezan/kommon/tracking/TrackingValue$BoolValue;ZILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/TrackingValue$BoolValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/maniramezan/kommon/tracking/TrackingValue$DoubleValue : io/github/maniramezan/kommon/tracking/TrackingValue {
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Lio/github/maniramezan/kommon/tracking/TrackingValue$DoubleValue;
+	public static synthetic fun copy$default (Lio/github/maniramezan/kommon/tracking/TrackingValue$DoubleValue;DILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/TrackingValue$DoubleValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/maniramezan/kommon/tracking/TrackingValue$IntValue : io/github/maniramezan/kommon/tracking/TrackingValue {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lio/github/maniramezan/kommon/tracking/TrackingValue$IntValue;
+	public static synthetic fun copy$default (Lio/github/maniramezan/kommon/tracking/TrackingValue$IntValue;IILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/TrackingValue$IntValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/maniramezan/kommon/tracking/TrackingValue$StringValue : io/github/maniramezan/kommon/tracking/TrackingValue {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/maniramezan/kommon/tracking/TrackingValue$StringValue;
+	public static synthetic fun copy$default (Lio/github/maniramezan/kommon/tracking/TrackingValue$StringValue;Ljava/lang/String;ILjava/lang/Object;)Lio/github/maniramezan/kommon/tracking/TrackingValue$StringValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

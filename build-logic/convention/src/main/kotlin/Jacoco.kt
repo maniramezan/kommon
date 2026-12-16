@@ -21,6 +21,9 @@ private val COVERAGE_EXCLUSIONS =
         "**/LocalOverrideStore*.class",
         "**/debugui/*ScreenKt*.class",
         "**/debugui/ComposableSingletons*.class",
+        "**/tracking/compose/*Kt*.class",
+        "**/tracking/compose/Tracker*.class",
+        "**/tracking/compose/ExposureContext*.class",
         // Interface with only abstract members plus default-argument synthetic dispatch
         // (`DefaultImpls`); there is no real logic to cover.
         "**/KommonLogger*.class",

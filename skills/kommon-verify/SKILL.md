@@ -14,7 +14,8 @@ description: Verify a kommon change before committing — which Gradle tasks to 
 ./gradlew dokkaGenerate                # CI runs this too; catches broken KDoc links
 ```
 
-Run `:debug-ui:check` for the opt-in Compose screens; the JVM-only fallback excludes this module.
+Run `:debug-ui:check` and `:tracking-compose:check` for changes to those opt-in Compose modules;
+the JVM-only fallback does not verify Compose.
 
 Also run `:<module>:check` for every module that depends on the one you changed (see the module
 map in `AGENTS.md`; `:testing` depends on almost everything).
@@ -40,7 +41,7 @@ compile-only Android stubs (`stubs/`), with versions read from `gradle/libs.vers
 It retries on 429 because downloads are cached between attempts.
 
 **It does not cover** Android lint, Robolectric tests (`TimberLoggerTest`, `LocalOverrideStoreTest`),
-the JaCoCo gate, Dokka, the `:debug-ui` Compose module, or the `:design-system` KMP build. When you report results, list these as
+the JaCoCo gate, Dokka, the `:debug-ui` or `:tracking-compose` Compose modules, or the `:design-system` KMP build. When you report results, list these as
 "not run locally; covered by CI" rather than claiming a full `check` pass.
 
 If you add a new Android API to main sources, add a minimal compile-only stub for it under

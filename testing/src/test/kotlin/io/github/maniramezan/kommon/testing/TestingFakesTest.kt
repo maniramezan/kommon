@@ -8,6 +8,8 @@ import io.github.maniramezan.kommon.remoteconfig.ConfigValueType
 import io.github.maniramezan.kommon.remoteconfig.ResolvedConfigEntry
 import io.github.maniramezan.kommon.remoteconfig.ValueSource
 import io.github.maniramezan.kommon.sync.SyncCursorRecord
+import io.github.maniramezan.kommon.tracking.TrackedElement
+import io.github.maniramezan.kommon.tracking.TrackingEvent
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -15,6 +17,20 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+
+class RecordingTrackingSinkTest {
+    @Test
+    fun `records observations in order as snapshots`() {
+        val sink = RecordingTrackingSink()
+        val element = TrackedElement("catalog", emptyList(), null, "item", null, emptyMap())
+        val tap = TrackingEvent.Tapped(element)
+        sink.track(tap)
+        val snapshot = sink.events
+        sink.track(TrackingEvent.Viewed(element))
+        assertEquals(listOf(tap), snapshot)
+        assertEquals(listOf(tap, TrackingEvent.Viewed(element)), sink.events)
+    }
+}
 
 class FakeSyncCursorStoreTest {
     @Test

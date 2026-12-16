@@ -46,6 +46,8 @@ dependencies {
     dokka(project(":authsession"))
     dokka(project(":analytics-core"))
     dokka(project(":analytics-debug"))
+    dokka(project(":tracking"))
+    dokka(project(":tracking-compose"))
     dokka(project(":crashreporting"))
     dokka(project(":telemetry"))
     dokka(project(":remoteconfig"))

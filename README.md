@@ -19,13 +19,14 @@ authentication, analytics, remote-config, and telemetry SDKs.
 | `sync` | Offline delta-sync engine with pagination, acknowledgements, and tombstones. |
 | `authsession` | Provider-agnostic auth and cold-start session contracts. |
 | `analytics-core` / `analytics-debug` | Analytics port, payload sanitizer, and bounded debug capture. |
+| `tracking` / `tracking-compose` | Generic location and exposure contracts; optional non-rendering Compose binding. |
 | `crashreporting` / `telemetry` | Crash-reporting port; OpenTelemetry-shaped spans with a `trace {}` helper. |
 | `remoteconfig` / `remoteconfig-debug` | Typed, validated config keys, a shared resolver, and debug-only local overrides. |
 | `parsing` | Localized-value and JSON string-array parsers. |
 | `speech` | On-device speech recognition and synthesis over Android's `SpeechRecognizer` / `TextToSpeech`, plus word-level transcript alignment. |
 | `design-system` | Kotlin Multiplatform design tokens (colors, spacing, shapes, typography, motion) and WCAG contrast helpers. |
 | `debug-ui` | Compose debug screens for remote-config overrides and captured analytics, using Compose Material 3. |
-| `testing` | Consumer test fakes for sync, auth, analytics, logging, remote config, and speech. |
+| `testing` | Consumer test fakes for sync, auth, analytics, tracking, logging, remote config, and speech. |
 
 ## Installation
 
@@ -39,6 +40,37 @@ dependencies {
 Artifacts are published independently. Use only the modules your app needs.
 
 ## Usage
+
+### Tracking
+
+Use `tracking` without Compose, or add `tracking-compose` for lifecycle and visibility binding.
+Implement `TrackingID` with stable lowercase identifiers, and provide a `TrackingSink` through
+`LocalTrackingSink`. A `LocalTrackingLogger` may be installed to report invalid identifiers.
+
+```kotlin
+enum class Location(override val value: String) : TrackingID {
+    CATALOG("catalog"), SHELF("shelf"), ITEM("item")
+}
+
+CompositionLocalProvider(LocalTrackingSink provides sink) {
+    TrackingScreen(Location.CATALOG, exposurePaused = isCovered) {
+        TrackingContainer(Location.SHELF, position = 1) {
+            val tracker = rememberTracker()
+            val element = tracker.component(Location.ITEM, position = 1)
+            Box(Modifier.trackExposure(element, identity = itemKey)) {
+                // Invoke tracker.tapped(element) from the caller's activation handler.
+            }
+        }
+    }
+}
+```
+
+Default exposure requires at least half the area for 500 ms continuously while resumed.
+`exposurePaused` must be set while an overlay covers the screen. A sheet that is a separate
+screen wraps its content in its own `TrackingScreen`. Exposures are deduplicated by location
+and stable caller identity, not positions or attributes; removing the screen from composition
+starts a new appearance. `TrackingContainer` adds no layout; track its `containerElement` on
+the desired layout root. `RecordingTrackingSink` is available from `testing`.
 
 ### Sync
 
