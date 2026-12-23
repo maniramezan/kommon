@@ -1,7 +1,12 @@
 package io.github.maniramezan.kommon.tracking.compose
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.runtime.ProvidableCompositionLocal
+import androidx.compose.runtime.compositionLocalWithComputedDefaultOf
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalContext
 import io.github.maniramezan.kommon.foundation.KommonLogger
 import io.github.maniramezan.kommon.foundation.NoOpLogger
 import io.github.maniramezan.kommon.tracking.ExposureLedger
@@ -28,3 +33,17 @@ internal data class ExposureContext(
 
 internal val LocalExposureContext = staticCompositionLocalOf<ExposureContext?> { null }
 internal val LocalExposureDwell = staticCompositionLocalOf<suspend (Long) -> Unit> { { delay(it) } }
+
+/** Whether the host is being recreated for a configuration change, asked when a screen leaves composition. */
+internal val LocalConfigurationChange =
+    compositionLocalWithComputedDefaultOf<() -> Boolean> {
+        val activity = LocalContext.currentValue.findActivity()
+        return@compositionLocalWithComputedDefaultOf { activity?.isChangingConfigurations == true }
+    }
+
+private tailrec fun Context.findActivity(): Activity? =
+    when (this) {
+        is Activity -> this
+        is ContextWrapper -> baseContext.findActivity()
+        else -> null
+    }
