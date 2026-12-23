@@ -6,6 +6,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
@@ -18,8 +19,10 @@ import io.github.maniramezan.kommon.tracking.TrackingScope
 import io.github.maniramezan.kommon.tracking.TrackingValue
 
 /**
- * Starts an independent appearance. Configuration changes retain its ledger. Pausing or
- * backgrounding cancels any in-progress dwell without clearing exposures already recorded.
+ * Starts an independent appearance. Configuration changes retain its ledger. Leaving composition for
+ * any other reason ends the appearance, even when the host retains values for a screen it may show
+ * again (a back stack, a tab). Pausing or backgrounding cancels any in-progress dwell without clearing
+ * exposures already recorded.
  */
 @Composable
 @Suppress("ktlint:standard:function-naming")
@@ -32,6 +35,10 @@ public fun TrackingScreen(
     val logger = LocalTrackingLogger.current
     val scope = remember(id.value, logger) { TrackingScope(id, logger) }
     val ledger = retain(id.value) { ExposureLedger() }
+    val isChangingConfiguration by rememberUpdatedState(LocalConfigurationChange.current)
+    DisposableEffect(ledger) {
+        onDispose { if (!isChangingConfiguration()) ledger.reset() }
+    }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var resumed by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     DisposableEffect(lifecycle) {

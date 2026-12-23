@@ -37,17 +37,16 @@ public fun Modifier.trackExposure(
         if (context == null) {
             Modifier
         } else {
-            // Compose's comparison is strictly greater than the threshold; include equality.
-            val fraction = context.policy.minVisibleFraction
-            val threshold = if (fraction > 0f && fraction < 1f) Math.nextDown(fraction) else fraction
+            val threshold = exclusiveThreshold(context.policy.minVisibleFraction)
             Modifier
                 // Dwell is separate so lifecycle and identity changes can restart it.
                 .onVisibilityChanged(minDurationMs = 0, minFractionVisible = threshold) { visible = it }
                 .onGloballyPositioned { coordinates ->
-                    val bounds = coordinates.boundsInWindow()
-                    val fullBounds = coordinates.boundsInWindow(clipBounds = false)
-                    val area = fullBounds.width * fullBounds.height
-                    clippedFraction = if (area > 0f) bounds.width * bounds.height / area else 0f
+                    clippedFraction =
+                        visibleFraction(
+                            visible = coordinates.boundsInWindow(),
+                            full = coordinates.boundsInWindow(clipBounds = false),
+                        )
                 }
         }
     }
@@ -80,9 +79,3 @@ private fun exposureEffect(
         }
     }
 }
-
-private fun isVisible(
-    visible: Boolean,
-    fraction: Float,
-    minimum: Float,
-): Boolean = visible && fraction > 0f && fraction >= minimum

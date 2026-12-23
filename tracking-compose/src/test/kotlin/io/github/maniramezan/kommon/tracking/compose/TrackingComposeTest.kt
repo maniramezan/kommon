@@ -3,12 +3,14 @@ package io.github.maniramezan.kommon.tracking.compose
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.retain.LocalRetainedValuesStoreProvider
 import androidx.compose.runtime.retain.ManagedRetainedValuesStore
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -40,7 +42,43 @@ class TrackingComposeTest {
     val compose = createComposeRule()
 
     @Test
-    fun `retained screen restores its ledger across configuration recreation`() {
+    fun `configuration recreation keeps the ledger of a retained screen`() {
+        assertEquals(1, exposuresAfterReappearing(retained = true, changingConfiguration = true))
+    }
+
+    @Test
+    fun `retained screen that reappears counts exposures again`() {
+        assertEquals(2, exposuresAfterReappearing(retained = true, changingConfiguration = false))
+    }
+
+    @Test
+    fun `discarded screen that reappears counts exposures again`() {
+        assertEquals(2, exposuresAfterReappearing(retained = false, changingConfiguration = false))
+    }
+
+    @Test
+    fun `screen with saved state that reappears counts exposures again`() {
+        val events = mutableListOf<TrackingEvent>()
+        var destination by mutableStateOf("catalog")
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            val saved = rememberSaveableStateHolder()
+            CompositionLocalProvider(LocalTrackingSink provides TrackingSink { events += it }) {
+                saved.SaveableStateProvider(destination) { TrackedScreen(Id(destination)) }
+            }
+        }
+        advance(600)
+        change { destination = "detail" }
+        advance(600)
+        change { destination = "catalog" }
+        advance(600)
+        assertEquals(listOf("catalog", "detail", "catalog"), events.map { it.element.screen })
+    }
+
+    private fun exposuresAfterReappearing(
+        retained: Boolean,
+        changingConfiguration: Boolean,
+    ): Int {
         val store = ManagedRetainedValuesStore()
         val events = mutableListOf<TrackingEvent>()
         var attached by mutableStateOf(true)
@@ -48,11 +86,11 @@ class TrackingComposeTest {
         compose.setContent {
             if (attached) {
                 LocalRetainedValuesStoreProvider(store) {
-                    CompositionLocalProvider(LocalTrackingSink provides TrackingSink { events += it }) {
-                        TrackingScreen(Id("catalog")) {
-                            val item = rememberTracker().component(Id("item"))
-                            Box(Modifier.size(100.dp).trackExposure(item, "one"))
-                        }
+                    CompositionLocalProvider(
+                        LocalTrackingSink provides TrackingSink { events += it },
+                        LocalConfigurationChange provides { changingConfiguration },
+                    ) {
+                        TrackedScreen(Id("catalog"))
                     }
                 }
             }
@@ -60,21 +98,22 @@ class TrackingComposeTest {
         advance(600)
         assertEquals(1, events.size)
         change {
-            store.enableRetainingExitedValues()
+            if (retained) store.enableRetainingExitedValues() else store.disableRetainingExitedValues()
             attached = false
         }
         advance(32)
         change { attached = true }
         advance(600)
-        assertEquals(1, events.size)
-        change {
-            store.disableRetainingExitedValues()
-            attached = false
+        return events.size
+    }
+
+    @Composable
+    @Suppress("ktlint:standard:function-naming")
+    private fun TrackedScreen(id: Id) {
+        TrackingScreen(id) {
+            val item = rememberTracker().component(Id("item"))
+            Box(Modifier.size(100.dp).trackExposure(item, "one"))
         }
-        advance(32)
-        change { attached = true }
-        advance(600)
-        assertEquals(2, events.size)
     }
 
     @Test
